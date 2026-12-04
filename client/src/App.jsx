@@ -26,8 +26,17 @@ import {
   ArrowRight
 } from 'lucide-react';
 
+function getInitialVerifyId() {
+  if (typeof window !== 'undefined') {
+    const match = window.location.pathname.match(/^\/verify\/([^/]+)/i);
+    if (match && match[1]) return decodeURIComponent(match[1]);
+  }
+  return '';
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('certificate');
+  const initialVerifyId = getInitialVerifyId();
+  const [activeTab, setActiveTab] = useState(initialVerifyId ? 'verify' : 'certificate');
   const [currentCert, setCurrentCert] = useState(PRESET_CERTIFICATES[0]);
   const [allCerts, setAllCerts] = useState(PRESET_CERTIFICATES);
   const [is3DTilt, setIs3DTilt] = useState(true);
@@ -37,7 +46,7 @@ export default function App() {
   const [isMuted, setIsMuted] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [isLinkedInOpen, setIsLinkedInOpen] = useState(false);
-  const [verifyIdToOpen, setVerifyIdToOpen] = useState('');
+  const [verifyIdToOpen, setVerifyIdToOpen] = useState(initialVerifyId);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   // Fetch registered certificates on load

@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "Achievo – Turn Achievements Into Experiences",
   "scripts": {
-    "dev": "node start-dev.js"
+    "dev": "node start-dev.js",
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "build": "cd client && npm install && npm run build && cd ../server && npm install",
+    "start": "cd server && node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "type": "module"
 }

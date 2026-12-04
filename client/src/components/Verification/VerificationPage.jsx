@@ -20,6 +20,9 @@ export function VerificationPage({ initialVerificationId, onSelectCertificate })
 
       if (data.success && data.certificate) {
         setResult(data);
+        if (typeof window !== 'undefined' && window.history?.replaceState) {
+          window.history.replaceState(null, '', `/verify/${data.certificate.verificationId}`);
+        }
       } else {
         setResult(null);
         setError(data.error || 'Verification code not found in cryptographic registry.');
