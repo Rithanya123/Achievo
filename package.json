@@ -4,9 +4,9 @@
   "description": "Achievo – Turn Achievements Into Experiences",
   "scripts": {
     "dev": "node start-dev.js",
-    "install:all": "cd server && npm install && cd ../client && npm install",
-    "build": "cd client && npm install && npm run build && cd ../server && npm install",
-    "start": "cd server && node server.js"
+    "install:all": "npm --prefix server install && npm --prefix client install --include=dev",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build && npm --prefix server install",
+    "start": "npm --prefix server start"
   },
   "engines": {
     "node": ">=18.0.0"
