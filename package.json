@@ -1,0 +1,9 @@
+{
+  "name": "achievo",
+  "version": "1.0.0",
+  "description": "Achievo – Turn Achievements Into Experiences",
+  "scripts": {
+    "dev": "node start-dev.js"
+  },
+  "type": "module"
+}
